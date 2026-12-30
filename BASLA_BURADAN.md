@@ -60,7 +60,7 @@ Telefonunuzın geliştirici seçeneklerinde USB hata ayıklamayı açın, telefo
 
 ## 5. Uygulamayı sunucuya bağlayın
 
-Bilgisayarda `ipconfig` yazın. Telefonu bilgisayarla aynı ağa bağlayın. Uygulamada sağ üstteki menüden Ayarlar bölümüne girin ve sunucu adresini yazın. Örnek adres `http://192.168.1.25:8000` şeklindedir. IP adresini bilgisayarınızın IPv4 adresiyle değiştirin. Android emülatöründe `http://10.0.2.2:8000` kullanın.
+Telefonu bilgisayarla aynı ağa bağlayın. Uygulamada sağ üstteki menüden Ayarlar bölümüne girin ve sunucu adresini yazın. Örnek adres `192.168.0.1:8000` şeklindedir. IP adresini bilgisayarınızın IPv4 adresiyle değiştirin. Android emülatöründe `http://10.0.2.2:8000` kullanın.
 
 Mikrofon ve erişilebilirlik izinlerini uygulamanın yönlendirmesiyle açın. Görüşmeyi hoparlöre alın ve analizi başlatın. Çağrı sırasında ses erişimi Android cihazının ses yönlendirmesine bağlıdır.
 

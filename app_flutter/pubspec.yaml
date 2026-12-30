@@ -1,0 +1,35 @@
+name: sesin_parmak_izi
+description: Görüşme sırasında karşı taraftaki sesin yapay zekâ ile üretilip üretilmediğini gerçek zamanlı analiz eden koruma uygulaması.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  # Mikrofondan 16 kHz PCM akışı
+  record: ^7.2.0
+  # Sunucuya canlı akış
+  web_socket_channel: ^3.0.1
+  http: ^1.2.2
+  # İzinler, dosya seçimi, kalıcı ayar/geçmiş
+  permission_handler: ^11.3.1
+  file_picker: ^8.1.4
+  shared_preferences: ^2.3.3
+  # Durum yönetimi
+  provider: ^6.1.2
+  # Yaşlı kullanıcılar için sesli uyarı
+  flutter_tts: ^4.0.2
+  intl: ^0.19.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true

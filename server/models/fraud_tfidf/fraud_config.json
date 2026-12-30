@@ -1,0 +1,39 @@
+{
+  "backbone": "dbmdz/bert-base-turkish-cased",
+  "pooling": "cls",
+  "max_len": 192,
+  "labels": [
+    "safe",
+    "fraud"
+  ],
+  "seed": 42,
+  "val_f1": 0.9624724061810155,
+  "test": {
+    "n": 1229,
+    "accuracy": 0.967453213995118,
+    "precision_fraud": 0.9588377723970944,
+    "recall_fraud": 0.9451073985680191,
+    "f1_fraud": 0.9519230769230769,
+    "auc": 0.9865052005067915,
+    "confusion": {
+      "tn": 793,
+      "fp": 17,
+      "fn": 23,
+      "tp": 396
+    }
+  },
+  "blind": {
+    "n": 80,
+    "accuracy": 1.0,
+    "precision_fraud": 1.0,
+    "recall_fraud": 1.0,
+    "f1_fraud": 1.0,
+    "auc": 1.0,
+    "confusion": {
+      "tn": 40,
+      "fp": 0,
+      "fn": 0,
+      "tp": 40
+    }
+  }
+}

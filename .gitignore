@@ -1,0 +1,27 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.dart_tool/
+build/
+.gradle/
+.env
+.env.*
+!.env.example
+local.properties
+key.properties
+*.jks
+*.keystore
+*.apk
+
+# Local and generated files
+.idea/
+*.iml
+*.log
+app_flutter/ios/Flutter/Generated.xcconfig
+app_flutter/ios/Flutter/flutter_export_environment.sh
+app_flutter/ios/Flutter/ephemeral/
+app_flutter/ios/Runner/GeneratedPluginRegistrant.*
+app_flutter/flutter_01.png
+server/test.wav.wav
+server/models/fraud_tfidf_backup_before_berturk/

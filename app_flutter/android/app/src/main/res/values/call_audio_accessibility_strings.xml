@@ -1,0 +1,4 @@
+<resources>
+    <string name="call_audio_accessibility_label">sesin_parmak_izi çağrı sesi erişimi</string>
+    <string name="call_audio_accessibility_description">Kullanıcı etkinleştirdiğinde, telefon görüşmesi sırasında sesin_parmak_izi’ın mikrofon ses akışını analiz sunucusuna göndermesine izin verir. Ekran içeriği okunmaz.</string>
+</resources>

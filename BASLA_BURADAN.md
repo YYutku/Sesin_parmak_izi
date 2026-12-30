@@ -1,6 +1,6 @@
-# Başla buradan
 
-Bu sayfa, projeyi GitHub’dan yeni bir Windows bilgisayara indirip sunucuyu ve Android uygulamasını çalıştırmak içindir.
+
+Bu sayfa, projeyi GitHub’dan bir Windows bilgisayara indirip sunucuyu ve Android uygulamasını çalıştırmak içindir.
 
 ## 1. Gerekli programları kurun
 

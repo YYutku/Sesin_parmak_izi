@@ -2,7 +2,7 @@
 
 Bu sayfa, projeyi GitHub’dan yeni bir Windows bilgisayara indirip sunucuyu ve Android uygulamasını çalıştırmak içindir.
 
-## 1. Bir kez gerekli programları kurun
+## 1. Gerekli programları kurun
 
 Git ve Git LFS, Python 3.11, Flutter SDK ve Android Studio kurulu olmalıdır.
 

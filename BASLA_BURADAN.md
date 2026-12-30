@@ -56,7 +56,7 @@ flutter devices
 flutter run
 ```
 
-Gerçek telefon kullanıyorsanız geliştirici seçeneklerinde USB hata ayıklamayı açın, telefonu USB ile bağlayın ve bağlantıya izin verin. Android emülatörü de kullanabilirsiniz.
+Telefonunuzın geliştirici seçeneklerinde USB hata ayıklamayı açın, telefonu USB ile bağlayın ve bağlantıya izin verin. Android emülatörü de kullanabilirsiniz.
 
 ## 5. Uygulamayı sunucuya bağlayın
 

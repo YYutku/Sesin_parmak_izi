@@ -8,12 +8,13 @@
     <!-- Uygulama arka plandayken analizin sürmesi için ön plan servisi -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
     <!-- Uyarı bildirimleri (Android 13+) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
         android:label="sesin_parmak_izi"
-        android:name="${applicationName}"
+        android:name=".ProtectionApp"
         android:icon="@mipmap/ic_launcher"
         android:usesCleartextTraffic="true">
         <!-- NOT: usesCleartextTraffic yalnızca geliştirme içindir (http://10.0.2.2:8000).
@@ -37,6 +38,11 @@
             </intent-filter>
         </activity>
 
+        <service
+            android:name=".ProtectionService"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="microphone" />
         <service
             android:name=".CallAudioAccessibilityService"
             android:exported="true"

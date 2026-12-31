@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_tts/flutter_tts.dart';
+import 'package:permission_handler/permission_handler.dart' as permissions;
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 import '../core/app_config.dart';
@@ -17,7 +18,21 @@ enum MonitorStatus { idle, connecting, listening, stopping, error }
 /// Canlı görüşme izlemesinin tamamını yöneten sınıf:
 /// mikrofon akışı -> WebSocket -> risk güncellemesi -> uyarı.
 class CallMonitor extends ChangeNotifier {
-  CallMonitor(this.config);
+  CallMonitor(this.config) {
+    if (_androidBackground) {
+      _protection.setMethodCallHandler((call) async {
+        if (call.method == 'stopRequested') {
+          await stop();
+        }
+      });
+    }
+  }
+
+  static const MethodChannel _protection =
+      MethodChannel('sesin_parmak_izi/protection');
+  bool get _androidBackground =>
+      !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+  int _runId = 0;
 
   final AppConfig config;
   final AudioCapture _capture = AudioCapture();
@@ -31,6 +46,7 @@ class CallMonitor extends ChangeNotifier {
   DateTime? _startedAt;
   RiskLevel _lastAnnouncedLevel = RiskLevel.unknown;
   bool _fraudWarned = false;
+  String? _lastNotification;
 
   MonitorStatus status = MonitorStatus.idle;
   String? errorMessage;
@@ -54,12 +70,13 @@ class CallMonitor extends ChangeNotifier {
   // --------------------------------------------------------------------
   Future<void> start() async {
     if (isActive) return;
+    final run = ++_runId;
     _reset();
     status = MonitorStatus.connecting;
     notifyListeners();
 
     try {
-      if (defaultTargetPlatform == TargetPlatform.android &&
+      if (_androidBackground &&
           !await _callAudioAccessibility.isEnabled()) {
         throw StateError(
           'Önce Ayarlar > Telefon görüşmesinde ses erişimi bölümünden '
@@ -69,17 +86,27 @@ class CallMonitor extends ChangeNotifier {
       if (!await _capture.hasPermission()) {
         throw StateError('Mikrofon izni gerekiyor.');
       }
+      if (run != _runId) return;
+      if (_androidBackground) {
+        await permissions.Permission.notification.request();
+        if (run != _runId) return;
+        // Android requires starting the microphone service while the app is visible.
+        await _protection.invokeMethod<void>('startProtection');
+        if (run != _runId) {
+          await _finishProtection();
+          return;
+        }
+      }
 
-      final uri = config.wsUri('/v1/stream');
-      final channel = WebSocketChannel.connect(uri);
-      await channel.ready.timeout(const Duration(seconds: 12));
+      final channel = WebSocketChannel.connect(config.wsUri('/v1/stream'));
       _channel = channel;
-
+      await channel.ready.timeout(const Duration(seconds: 12));
+      if (run != _runId) return;
       _wsSub = channel.stream.listen(
         _onServerMessage,
         onError: (Object e) => _fail('Bağlantı hatası: $e'),
         onDone: () {
-          if (status == MonitorStatus.listening) {
+          if (status == MonitorStatus.listening || status == MonitorStatus.connecting) {
             _fail('Sunucu bağlantısı kapandı.');
           }
         },
@@ -88,47 +115,61 @@ class CallMonitor extends ChangeNotifier {
       await _capture.start(
         (Uint8List bytes) {
           final ch = _channel;
-          if (ch != null && status != MonitorStatus.idle) {
+          if (ch != null && status != MonitorStatus.idle &&
+              status != MonitorStatus.stopping) {
             ch.sink.add(bytes);
           }
         },
         onError: (Object e) => _fail('Mikrofon hatası: $e'),
       );
-
+      if (run != _runId) {
+        await _capture.stop();
+        return;
+      }
       _startedAt = DateTime.now();
       status = MonitorStatus.listening;
-      await _speak(
-          'Koruma başladı. Görüşmeyi hoparlöre alın, ses ve konuşma içeriğini analiz ediyorum.');
+      await _speak('Koruma başladı. Görüşmeyi hoparlöre alın, ses ve konuşma içeriğini analiz ediyorum.');
+      notifyListeners();
     } catch (e) {
-      await _teardown();
-      _fail('Başlatılamadı: $e');
-      return;
+      if (run != _runId) return;
+      await _fail('Başlatılamadı: $e');
     }
-    notifyListeners();
   }
 
+  void _updateBackgroundNotification(String message) {
+    if (!_androidBackground || _lastNotification == message) return;
+    _lastNotification = message;
+    _protection.invokeMethod<void>('updateProtection', message).catchError((_) {});
+  }
+
+  Future<void> _finishProtection() async {
+    if (!_androidBackground) return;
+    try {
+      await _protection.invokeMethod<void>('finishProtection');
+    } catch (_) {}
+  }
   // --------------------------------------------------------------------
   Future<void> stop() async {
-    if (status == MonitorStatus.idle) return;
+    if (status == MonitorStatus.idle || status == MonitorStatus.stopping) return;
+    final wasListening = status == MonitorStatus.listening;
+    ++_runId;
     status = MonitorStatus.stopping;
     notifyListeners();
-
-    try {
-      _summaryWaiter = Completer<void>();
-      _channel?.sink.add('end');
-      // Sunucu kalan ses penceresini de çözüp son sonucu gönderir.
-      await _summaryWaiter!.future.timeout(const Duration(minutes: 5));
-    } on TimeoutException {
-      // Kapanışta son özet gelmese de istemciyi sonsuza kadar bekletme.
-    } catch (_) {}
+    // Release the microphone immediately, including when stopped from the notification.
+    try { await _capture.stop(); } catch (_) {}
+    if (wasListening) {
+      try {
+        _summaryWaiter = Completer<void>();
+        _channel?.sink.add('end');
+        await _summaryWaiter!.future.timeout(const Duration(seconds: 20));
+      } catch (_) {}
+    }
     _summaryWaiter = null;
-
     await _teardown();
-
+    await _finishProtection();
     status = MonitorStatus.idle;
     notifyListeners();
   }
-
   // --------------------------------------------------------------------
   void _onServerMessage(dynamic raw) {
     if (raw is! String) return;
@@ -150,6 +191,7 @@ class CallMonitor extends ChangeNotifier {
         chunks.addAll(incoming);
         if (chunks.length > 60) chunks.removeRange(0, chunks.length - 60);
         _applyFraudUpdate(msg);
+        _updateBackgroundNotification('Ses analizi: ${risk.level.title}');
         _reactToRisk();
         break;
       case 'fraud_update':
@@ -186,6 +228,9 @@ class CallMonitor extends ChangeNotifier {
     if (text != null && (text.trim().isNotEmpty || replaceEmptyTranscript)) {
       latestTranscript = text.trim();
     }
+    if (fraudContent?['verdict'] == 'FRAUD_RISK') {
+      _updateBackgroundNotification('Konuşma içeriğinde dolandırıcılık riski var.');
+    }
     if (!_fraudWarned && fraudContent?['verdict'] == 'FRAUD_RISK') {
       _fraudWarned = true;
       HapticFeedback.mediumImpact();
@@ -220,7 +265,7 @@ class CallMonitor extends ChangeNotifier {
   }
 
   Future<void> _teardown() async {
-    await _capture.stop();
+    try { await _capture.stop(); } catch (_) {}
     await _wsSub?.cancel();
     _wsSub = null;
     try {
@@ -237,13 +282,19 @@ class CallMonitor extends ChangeNotifier {
     lastTranscriptWindowSeconds = null;
     asrErrorMessage = null;
     _fraudWarned = false;
+    _lastNotification = null;
     chunks.clear();
     sessionId = null;
     lastSummary = null;
     _lastAnnouncedLevel = RiskLevel.unknown;
   }
 
-  void _fail(String message) {
+  Future<void> _fail(String message) async {
+    if (status == MonitorStatus.stopping || status == MonitorStatus.error) return;
+    ++_runId;
+    status = MonitorStatus.stopping;
+    await _teardown();
+    await _finishProtection();
     errorMessage = message;
     status = MonitorStatus.error;
     notifyListeners();

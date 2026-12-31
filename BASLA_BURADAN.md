@@ -22,7 +22,7 @@ flutter doctor --android-licenses
 
 ## 2. Projeyi indirin
 
-Özel depoya erişiminiz varsa GitHub hesabınızla giriş yapın. Aşağıdaki komutlar projeyi kullanıcı klasörünüze indirir.
+Depo herkese açıktır. Projeyi indirmek için GitHub hesabına giriş yapmanız gerekmez. Aşağıdaki komutlar projeyi kullanıcı klasörünüze indirir. Değişiklik göndermek için depo yazma yetkisi ve kimlik doğrulama gerekir.
 
 ```powershell
 cd $HOME

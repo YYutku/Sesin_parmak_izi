@@ -6,7 +6,7 @@ Telefon görüşmelerinde yapay ses ve konuşma içeriğindeki dolandırıcılı
 
 ## Hızlı başlangıç
 
-Windows üzerinde sıfırdan kurulum, Git LFS ile model indirme, sunucuyu başlatma ve Android uygulamasını çalıştırma adımları [Windows kurulum kılavuzunda](docs/kurulum_windows.md) yer alır.
+Depo herkese açıktır. İndirmek için GitHub hesabı gerekmez. Windows üzerinde sıfırdan kurulum, Git LFS ile model indirme, sunucuyu başlatma ve Android uygulamasını çalıştırma adımları [Windows kurulum kılavuzunda](docs/kurulum_windows.md) yer alır.
 
 1. Git ve Git LFS ile depoyu klonlayın.
 2. Python 3.11 ile sunucu bağımlılıklarını kurun ve sunucuyu başlatın.

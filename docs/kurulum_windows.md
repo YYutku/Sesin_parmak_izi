@@ -21,7 +21,7 @@ flutter doctor --android-licenses
 
 ## 2. Depoyu indirme
 
-GitHub deposu özel ise erişimi olan hesapla giriş yapın. Aşağıdaki adres proje sahibinin deposudur. Depo adı değiştiyse GitHub'daki Code bölümünden HTTPS adresini alın.
+Depo herkese açıktır. Kaynak kodunu indirmek için GitHub hesabı gerekmez. Değişiklik göndermek için yazma yetkisi olan bir hesapla giriş yapılmalıdır. Depo adı değiştiyse GitHub'daki Code bölümünden HTTPS adresini alın.
 
 ```powershell
 git lfs install

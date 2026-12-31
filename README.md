@@ -1,6 +1,6 @@
 # sesin_parmak_izi
 
-**İlk kez kuruyorsanız [Başla buradan](BASLA_BURADAN.md) yönergesini açın.** Sunucuyu ve Android uygulamasını çalıştırmak için adımlar burada sırasıyla anlatılır.
+**Kurulum için [Windows kurulum kılavuzunu](docs/kurulum_windows.md) açın.** Sunucuyu ve Android uygulamasını çalıştırma adımları kılavuzda yer alır.
 
 Telefon görüşmelerinde yapay ses ve konuşma içeriğindeki dolandırıcılık riskini ayrı göstergelerle değerlendiren Flutter ve FastAPI tabanlı prototip.
 

@@ -1,8 +1,8 @@
 # Başla buradan
 
-Bu sayfa, projeyi GitHub’dan yeni bir Windows bilgisayara indirip sunucuyu ve Android uygulamasını çalıştırmak içindir.
+Bu sayfa, projeyi GitHub’dan bir Windows bilgisayara indirip sunucuyu ve Android uygulamasını çalıştırmak içindir.
 
-## 1. Bir kez gerekli programları kurun
+## 1. Gerekli programları kurun
 
 Git ve Git LFS, Python 3.11, Flutter SDK ve Android Studio kurulu olmalıdır.
 
@@ -22,7 +22,7 @@ flutter doctor --android-licenses
 
 ## 2. Projeyi indirin
 
-Depo herkese açıktır. Projeyi indirmek için GitHub hesabına giriş yapmanız gerekmez. Aşağıdaki komutlar projeyi kullanıcı klasörünüze indirir. Değişiklik göndermek için depo yazma yetkisi ve kimlik doğrulama gerekir.
+Depo herkese açıktır. Projeyi indirmek için GitHub hesabına giriş yapmanız gerekmez. Değişiklik göndermek için yazma yetkisi olan bir hesapla giriş yapılmalıdır.
 
 ```powershell
 cd $HOME
@@ -56,11 +56,11 @@ flutter devices
 flutter run
 ```
 
-Gerçek telefon kullanıyorsanız geliştirici seçeneklerinde USB hata ayıklamayı açın, telefonu USB ile bağlayın ve bağlantıya izin verin. Android emülatörü de kullanabilirsiniz.
+Telefonunuzun geliştirici seçeneklerinde USB hata ayıklamayı açın, telefonu USB ile bağlayın ve bağlantıya izin verin. Android emülatörü de kullanabilirsiniz.
 
 ## 5. Uygulamayı sunucuya bağlayın
 
-Bilgisayarda `ipconfig` yazın. Telefonu bilgisayarla aynı ağa bağlayın. Uygulamada sağ üstteki menüden Ayarlar bölümüne girin ve sunucu adresini yazın. Örnek adres `http://192.168.1.25:8000` şeklindedir. IP adresini bilgisayarınızın IPv4 adresiyle değiştirin. Android emülatöründe `http://10.0.2.2:8000` kullanın.
+Bilgisayarda ipconfig çalıştırıp IPv4 adresini bulun. Telefonu bilgisayarla aynı ağa bağlayın. Uygulamada sağ üstteki menüden Ayarlar bölümüne girin ve sunucu adresini yazın. Örnek adres `http://192.168.0.1:8000` şeklindedir. IP adresini bilgisayarınızın IPv4 adresiyle değiştirin. Android emülatöründe `http://10.0.2.2:8000` kullanın.
 
 Mikrofon ve erişilebilirlik izinlerini uygulamanın yönlendirmesiyle açın. Görüşmeyi hoparlöre alın ve analizi başlatın. Çağrı sırasında ses erişimi Android cihazının ses yönlendirmesine bağlıdır.
 
